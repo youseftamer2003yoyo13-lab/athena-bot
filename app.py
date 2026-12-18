@@ -132,6 +132,14 @@ elif text == "/result" and is_admin:
         elif text in ("/members", "/nonadmins", "/bye"):
             reply(api, event, TextMessage(text="الأمر ده للأدمن بس."))
 
+@handler.add(MemberJoinedEvent)
+def handle_member_joined(event):
+    for member in event.joined.members:
+        try:
+            line_bot_api.leave_group(event.source.group_id)
+        except:
+            pass
+
 
 if __name__ == "__main__":
     app.run(port=int(os.environ.get("PORT", 5000)))
