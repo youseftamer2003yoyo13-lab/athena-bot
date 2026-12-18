@@ -7,7 +7,7 @@ from linebot.v3.messaging import (
     TextMessage, TextMessageV2, MentionSubstitutionObject,
     AllMentionTarget,
 )
-from linebot.v3.webhooks import MessageEvent, TextMessageContent, GroupSource
+​from linebot.v3.webhooks import MessageEvent, TextMessageContent, GroupSource, MemberJoinedEvent
 
 CHANNEL_SECRET = os.environ["LINE_CHANNEL_SECRET"]
 CHANNEL_TOKEN = os.environ["LINE_CHANNEL_ACCESS_TOKEN"]
