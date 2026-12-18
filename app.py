@@ -57,7 +57,7 @@ def on_message(event):
     
 
 # جوه on_message، قبل سطر: if not text.startswith("/"): return
-if gid in radar and text == "." and sender not in radar[gid]:
+    if gid in radar and text == "." and sender not in radar[gid]:
     with ApiClient(config) as client:
         api = MessagingApi(client)
         radar[gid][sender] = name_of(api, gid, sender)
