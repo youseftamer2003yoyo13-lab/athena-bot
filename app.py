@@ -58,7 +58,7 @@ radar = {}
 @handler.add(MessageEvent, message=TextMessageContent)
 def on_message(event):
     if not isinstance(event.source, GroupSource):
-        return
+    return
     
     gid = int(event.source.group_id)
     sender = event.source.user_id
