@@ -64,8 +64,7 @@ def on_join(event):
         api = MessagingApi(client)
         names = [name_of(api, gid, m.user_id) for m in event.joined.members]
         reply(api, event, TextMessage(
-            text="👋 انضم للجروب: " + "، ".join(names)
-            + "\nلو مش مرغوب فيه، الأدمن يطرده يدوي."))
+            text="يا هلا والله منور ما بين ربعك واخوانك يا " + "، ".join(names)))
 
 
 @handler.add(MessageEvent, message=TextMessageContent)
