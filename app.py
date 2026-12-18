@@ -54,7 +54,7 @@ def callback():
 @handler.add(MessageEvent, message=TextMessageContent)
 def on_message(event):
     if not isinstance(event.source, GroupSource):
-        returnradar = {}  # group_id -> {user_id: name}
+    
 
 # جوه on_message، قبل سطر: if not text.startswith("/"): return
 if gid in radar and text == "." and sender not in radar[gid]:
