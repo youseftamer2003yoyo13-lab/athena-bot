@@ -54,7 +54,27 @@ def callback():
 @handler.add(MessageEvent, message=TextMessageContent)
 def on_message(event):
     if not isinstance(event.source, GroupSource):
-        return
+        returnradar = {}  # group_id -> {user_id: name}
+
+# جوه on_message، قبل سطر: if not text.startswith("/"): return
+if gid in radar and text == "." and sender not in radar[gid]:
+    with ApiClient(config) as client:
+        api = MessagingApi(client)
+        radar[gid][sender] = name_of(api, gid, sender)
+    return
+
+# وضيف دول مع باقي الأوامر:
+elif text == "/radar" and is_admin:
+    radar[gid] = {}
+    reply(api, event, TextMessageV2(
+        text="{everyone} تم تشغيل الرادار، ابعتوا نقطة (.) لو شفتوا الرسالة",
+        substitution={"everyone": MentionSubstitutionObject(
+            mentionee=AllMentionTarget())}))
+
+elif text == "/result" and is_admin:
+    names = list(radar.get(gid, {}).values())
+    reply(api, event, TextMessage(
+        text=("الي شافوا:\n" + "\n".join(names)) if names else "لسه محدش رد"))
     text = event.message.text.strip()
     if not text.startswith("/"):
         return
